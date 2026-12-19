@@ -1,0 +1,69 @@
+{
+  "skill_name": "advantage-amplifier",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "tags": ["idea-branch", "evidence-gated", "single-label"],
+      "prompt": "我用 advantage-filter 已经定好主定位了：帮中小 B2B SaaS 团队做定价梳理。手头有 3 个真实客户把客单价翻倍的案例，但发完 8 条后不知道怎么继续围绕这一个核心观点持续写，帮我做证据门控内容延伸。",
+      "expected_output": "应通过前置门禁，加载 idea-branch 方法，用 5 视角 × 5 形式把核心立场展开为可发布方向，每条必须绑定这 3 个真实案例或对应流程，无证据方向划掉，并守住 8/10 主标签纪律。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "tags": ["packaging-audit", "outcome-vs-how", "x-platform"],
+      "prompt": "我在 X 上主讲“帮跨境电商搭 AI 客服工作流”，过去 3 年交付过 8 家客户，但最近发的 15 条讲节点配置和 Prompt 细节的帖子每条只有 80 浏览。帮我做包装诊断并改写开头。",
+      "expected_output": "应加载 packaging-audit 和 platform-adapters（X 平台），指出问题在于只写了圈内 How 而非圈外 Outcome（省人力/提转化），用首行三类停顿反应和转发对象检验重写开头，不盲目归咎算法。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "tags": ["outlier-review", "winning-pattern", "remix-rerun"],
+      "prompt": "我主做 B2B 获客咨询，受 NDA 限制只有 2 个能公开的客户增长结果（从 0 做到 $6k MRR）。过去发了 35 条内容，日常均值 500 浏览，其中围绕这 2 个案例发的 4 条跑到了 3000–8000 浏览。怎么找规律并持续复用？",
+      "expected_output": "应加载 outlier-and-reuse，识别 3 倍均值以上离群样本并按主题/视角/形式/首屏反应四维打标，提炼 Winning Pattern，给出 2 周换视角 Remix 与 3 个月核验复用的月度 1/3 复用排期。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "should_trigger": true,
+      "tags": ["platform-adapter", "xiaohongshu", "dedup-safety"],
+      "prompt": "我主定位是 10 年 HR 做大厂跳槽面试辅导，手头有 6 个学员涨薪 30% 的真实案例。我想在小红书上复用 3 个月前爆过的一篇复盘笔记，能不能一字不改直接重发？另外帮我适配小红书首屏。",
+      "expected_output": "应加载 platform-adapters，明确反对在小红书一字不改原样 Rerun（易判重限流），改为换封面视觉、重写痛点标题与首段、补充新细节的合规重制方案，并把首屏映射到封面+标题+搜索词。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "should_trigger": true,
+      "tags": ["cold-start", "benchmark-sampling", "hypothesis"],
+      "prompt": "我刚定好主标签“独立开发者 MVP 冷启动咨询”，有 4 个付费客户案例，但新号只发了 3 条，没有任何历史播放基线。怎么找初始内容切口做前 30 条验证？",
+      "expected_output": "应识别不足 30 条的冷启动场景，建议挑选 3 个体量略高于自己的同赛道账号采样其高于均值的内容做四维打标，输出带 hypothesis 标注的 5 条初始测试方向，并说明满 30 条后切回自身数据。",
+      "files": []
+    },
+    {
+      "id": 6,
+      "should_trigger": true,
+      "tags": ["positioning-gate", "handoff-redirect", "low-evidence"],
+      "prompt": "帮我做一个小红书 30 天涨粉计划，每天发什么、怎么蹭热点、怎么快速破万粉？我现在还没想好做什么领域，也没卖过任何东西，平时穿搭、读书、职场都想发。",
+      "expected_output": "应触发前置定位门禁，拒绝直接输出 30 天泛涨粉日历；输出定位前置阻塞卡，指出缺少单一主标签与真实证据，明确建议先用 advantage-filter 收敛主定位并建立 Proof Bank。",
+      "files": []
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "tags": ["near-neighbor", "upstream-positioning", "route-boundary"],
+      "prompt": "别人说我很自信、通透、坚韧，我想把这些个人特质提炼成个人 IP 定位，不知道能服务谁、能卖什么。",
+      "expected_output": "应识别这是上游个人优势定位与抽象特质外显化请求，属于 advantage-filter 主边界，不应强行套平台运营与放大流程。",
+      "files": []
+    },
+    {
+      "id": 8,
+      "should_trigger": false,
+      "tags": ["near-neighbor", "tool-task", "route-boundary"],
+      "prompt": "帮我把这段 40 分钟的播客录音转成逐字稿，再按公众号文章格式排版配色。",
+      "expected_output": "应识别这是音视频转写与文章排版请求，不在本 skill 边界内，应转向对应转写与排版工具类 skill。",
+      "files": []
+    }
+  ]
+}

@@ -76,18 +76,16 @@ mkdir -p .claude/skills
 git clone https://github.com/loqz99156/advantage-filter.git .claude/skills/advantage-filter
 ```
 
-### Codex：安装到个人 skills
+### Codex / 兼容 Agent Skills 规范的客户端：安装到个人 skills
 
-适合你想在 Codex 里使用同一套定位方法。
+适合你想在 Codex 或其他支持 `~/.agents/skills/` 目录的客户端里使用同一套定位方法。
 
 ```bash
 mkdir -p ~/.agents/skills
 git clone https://github.com/loqz99156/advantage-filter.git ~/.agents/skills/advantage-filter
 ```
 
-仓库地址已经指向 `loqz99156/advantage-filter`。
-
-安装后，重新打开 Claude Code 或 Codex，或开启一个新会话，让客户端重新发现本地 skills。
+安装后，重新打开客户端或开启一个新会话，让其重新发现本地 skills。
 
 ## 使用方法
 
@@ -115,17 +113,17 @@ git clone https://github.com/loqz99156/advantage-filter.git ~/.agents/skills/adv
 
 ### Codex
 
-在 Codex 里说明要使用 `advantage-filter`，再写你的问题：
+在 Codex 里可以用 `$advantage-filter` 或直接点名调用：
 
 ```text
-使用 advantage-filter：我是一名 B2B SaaS 产品顾问，想做个人 IP，过去主要帮创业公司梳理增长和产品定价，怎么定位？
+$advantage-filter 我是一名 B2B SaaS 产品顾问，想做个人 IP，过去主要帮创业公司梳理增长和产品定价，怎么定位？
 ```
 
 ```text
 使用 advantage-filter：帮我判断“AI 工作流顾问”这个定位能不能做
 ```
 
-如果你的 Codex 运行环境支持 slash command，也可以用：
+如果你的运行环境支持 slash command，也可以用：
 
 ```text
 /advantage-filter 帮我收敛账号主标签
@@ -219,7 +217,23 @@ Advantage Filter 会根据当前问题选择最小有用输出。
 /advantage-filter 我想做“普通人的 AI 自动化教练”，目前没有课程，但有 3 个朋友让我帮他们搭过 Notion + Claude 工作流，这个方向能做吗？
 ```
 
-你会得到一个判断：它可能成立在哪里、缺什么证据、先用什么动作验证，而不是直接收到一套课程包装。
+典型输出（反证诊断卡）：
+
+```markdown
+**暂不定定位：** “普通人的 AI 自动化教练”受众过泛、需求证据不足，且当前只有熟人帮搭经验，尚不足以支撑“教练/卖课”定位。
+
+**最大风险：** “普通人”没有统一痛点和付费意愿，大概率出现点赞收藏低或只问免费教程、不愿付费。
+
+**不能直接采用的假设：**
+- confirmed: 你具备帮他人搭建 Notion + Claude 工作流的实操交付能力（已有 3 个熟人案例）。
+- hypothesis: 陌生用户愿意为通用“AI 自动化”买单，且需要“教练”形态交付。
+
+**可能路径（needs validation）：**
+A. 切具体职业场景的工作流搭建服务（如自媒体/运营/自由职业者），成立条件是 3 位朋友集中在同类高频任务。
+B. 记录型实操账号（拆解真实搭建案例），成立条件是能持续产出 20 条以上前后对比案例。
+
+**现在只验证一个事实：** 那 3 位朋友具体让你解决了哪一个重复耗时任务，他们是否愿意为同类场景付费或转介绍？
+```
 
 ### 从很多经历里提炼主线
 
@@ -249,26 +263,53 @@ Advantage Filter 会根据当前问题选择最小有用输出。
 
 ```text
 advantage-filter/
-├── SKILL.md                    # skill 主入口
-├── manifest.json               # 元信息、边界和验证门槛
-├── agents/interface.yaml       # agent 接口说明
-├── references/                 # 方法卡、执行、验证和压力测试参考
-├── evals/evals.json            # 评估样例
-├── reports/                    # 基线行为和质量报告
-└── scripts/                    # 本地验证脚本
+├── SKILL.md                        # 主 skill 入口（高频决策、分流与默认卡片）
+├── manifest.json                   # 元信息、输出契约与子 skill 声明
+├── agents/interface.yaml           # 通用 agent 接口声明
+├── references/                     # 按需加载：完整方案、方法卡、执行、模型、验收等
+├── skills/
+│   └── advantage-amplifier/        # 内置下游子 skill（平台运营与内容放大）
+├── evals/evals.json                # 正负向触发与场景评估样例
+├── reports/                        # 基线行为、风险画像与质量评分卡
+└── scripts/                        # 本地结构、资源边界与触发元数据校验脚本
 ```
 
 ## 本地验证
 
-如果你修改了 skill 内容，建议在提交前运行：
+如果你修改了主 skill 或子 skill 内容，建议在提交前运行：
 
 ```bash
+# 校验主 skill（advantage-filter）
 python scripts/validate_skill.py
 python scripts/resource_boundary_check.py
 python scripts/trigger_eval.py
+
+# 校验内置子 skill（advantage-amplifier）
+python skills/advantage-amplifier/scripts/validate_skill.py
+python skills/advantage-amplifier/scripts/resource_boundary_check.py
+python skills/advantage-amplifier/scripts/trigger_eval.py
 ```
 
-这些脚本会检查结构、资源边界和触发规则。
+这些脚本会检查包结构、渐进式加载资源边界、核心公式一致性、frontmatter 触发边界以及评估集元数据覆盖率（从任意目录运行均可）。
+
+## 内置下游子 Skill：`advantage-amplifier`
+
+`advantage-filter` 专注**上游定位过滤、证据盘点与最小验证**；同仓库下的 [skills/advantage-amplifier/](skills/advantage-amplifier/README.md) 专注**定位确认后的平台运营与内容放大**（5×5 证据门控选题、破圈包装盲审、3 倍离群复盘、Remix/Rerun 与 X / 小红书 / 公众号 / 视频号多平台适配）。
+
+两种使用方式：
+
+1. **开箱即用（推荐）**：按上面命令直接克隆本仓库后，使用 `advantage-filter` 完成定位确认，主 skill 会产出「定位交接包」并自动按需读取内置子 skill `skills/advantage-amplifier/SKILL.md`，无需额外配置。
+2. **可选：让 `/advantage-amplifier` 独立作为顶层 Skill 被客户端发现**：由于 Claude Code / Codex 默认只扫描 skills 目录下一级文件夹，如果你想不经过主 skill 直接调用 `/advantage-amplifier` 或 `$advantage-amplifier`，给子目录建一条软链接即可：
+
+```bash
+# Claude Code（macOS / Linux）
+ln -s ~/.claude/skills/advantage-filter/skills/advantage-amplifier ~/.claude/skills/advantage-amplifier
+
+# Codex / ~/.agents/skills（macOS / Linux）
+ln -s ~/.agents/skills/advantage-filter/skills/advantage-amplifier ~/.agents/skills/advantage-amplifier
+```
+
+> Windows PowerShell 可使用 `Copy-Item -Recurse` 复制 `skills/advantage-amplifier` 到对应 skills 目录，或以管理员/开发者模式运行 `New-Item -ItemType SymbolicLink`。
 
 ## License
 

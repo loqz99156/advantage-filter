@@ -38,8 +38,7 @@ Any one of these fails the output regardless of score:
 - Recommends broad topic mixing for a new account without label-training rationale.
 - Provides monetization advice without naming buyer, use case, or trust path.
 
-## Review evidence
+## Review references
 
 - Baseline review: `reports/baseline-behavior.md`
 - Trigger review: `reports/trigger-eval-report.md`
-- Blind reviewer: `missing evidence`

@@ -1,0 +1,32 @@
+interface:
+  display_name: "Advantage Platform Amplifier"
+  short_description: "Turn a validated personal brand positioning and proof bank into repeatable platform content, packaging audits, outlier reviews, and multi-platform reuse."
+  default_prompt: "Use $advantage-amplifier with my positioning handoff and proof bank to build evidence-gated content branches, audit packaging, review outliers, or adapt my content strategy to X, Xiaohongshu, WeChat, or short video."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "claude"
+    - "codex"
+    - "generic"
+    - "vscode"
+  activation:
+    mode: "manual-or-description-route"
+    paths:
+      - ".claude/skills/advantage-filter/skills/advantage-amplifier/SKILL.md"
+      - "~/.claude/skills/advantage-filter/skills/advantage-amplifier/SKILL.md"
+      - ".agents/skills/advantage-filter/skills/advantage-amplifier/SKILL.md"
+      - "~/.agents/skills/advantage-filter/skills/advantage-amplifier/SKILL.md"
+      - "~/.claude/skills/advantage-amplifier/SKILL.md"
+      - "~/.agents/skills/advantage-amplifier/SKILL.md"
+  execution:
+    context: "inline"
+    shell: "none-required"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+  degradation:
+    claude: "native-skill"
+    codex: "native-skill"
+    generic: "read-skill-md-plus-references"
+    vscode: "agent-skills-source-with-local-references"

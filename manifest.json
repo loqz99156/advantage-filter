@@ -1,45 +1,49 @@
 {
   "name": "advantage-filter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mode": "local",
-  "owner": "missing evidence",
-  "review_cadence": "missing evidence",
-  "source_inputs": [
+  "owner": "loqz99156",
+  "license": "MIT",
+  "repository": "https://github.com/loqz99156/advantage-filter",
+  "subskills": [
     {
-      "path": "个人优势定位方法论反向抽象.md",
-      "label": "file-backed fixture",
-      "role": "methodology source"
+      "name": "advantage-amplifier",
+      "path": "skills/advantage-amplifier",
+      "role": "downstream-platform-ops",
+      "handoff": "定位交接包（主定位 + 目标受众 + 反共识立场 + Proof Bank + 内容支柱 + 边界）"
     }
   ],
   "output_contract": [
     "定位判断卡",
     "反证诊断卡",
     "最小追问卡",
-    "完整定位资产（仅在明确完整方案请求时）",
+    "表达改写（主页简介 / 一句话定位）",
+    "完整定位资产（仅在明确完整方案请求时，通过 references/complete-plan.md 交付）",
     "最小内容验证动作"
   ],
   "near_neighbor_exclusions": [
     "完整账号定位方案仅在明确请求时走本 skill 的完整方案路径",
-    "平台起号、涨粉、爆款运营应转向对应平台 launch expert",
-    "纯内容选题不应伪装成优势定位",
+    "平台起号、涨粉、爆款运营应转向平台增长或内容运营类 skill",
+    "纯内容选题、文章排版、音视频转写或封面视觉生成不属于本 skill 主边界",
     "纯心理测评、职业性格测试、情绪疗愈不属于本 skill 主边界"
   ],
-  "rollback_boundary": "Revert changes under .claude/skills/advantage-filter plus the related tasks/todo.md review entry.",
   "input_files": [
     "SKILL.md",
+    "references/complete-plan.md",
     "references/method-cards.md",
+    "references/execution.md",
+    "references/models.md",
+    "references/master-lens.md",
     "references/distillation.md",
+    "references/verification.md",
     "evals/evals.json",
     "agents/interface.yaml",
-    "reports/*.md",
+    "skills/advantage-amplifier/SKILL.md",
     "scripts/*.py"
   ],
   "gates": [
     "scripts/validate_skill.py",
     "scripts/resource_boundary_check.py",
     "scripts/trigger_eval.py"
-  ],
-  "last_validation_status": "passed 2026-06-20 via validate_skill.py, resource_boundary_check.py, trigger_eval.py",
-  "telemetry": "missing evidence",
-  "approval_record": "user requested an independent, easy-to-invoke local skill based on the source methodology"
+  ]
 }

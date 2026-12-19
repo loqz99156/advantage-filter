@@ -60,8 +60,6 @@ Use one of these shapes, not all at once:
 - Confusing platform growth with positioning.
 - Treating user goals as market proof.
 
-## Missing evidence
+## Evaluation scope
 
-- User interview transcripts: `missing evidence`
-- Blind prompt evaluation: `missing evidence`
-- Cross-runtime adapter testing: `missing evidence`
+- Static prompt quality specification; user interview transcripts, blind prompt evaluation, and cross-runtime telemetry are not bundled in this repository.

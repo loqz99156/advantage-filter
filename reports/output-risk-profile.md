@@ -31,8 +31,6 @@ When trust evidence, demand evidence, or delivery evidence is missing, output mu
 - `hypothesis`: plausible but unverified.
 - `needs validation`: cannot be used as main positioning until tested.
 
-## Missing evidence
+## Evaluation scope
 
-- Blind review status: `missing evidence`
-- Historical pass rate: `missing evidence`
-- Telemetry: `missing evidence`
+- Static guardrail specification only; live-model blind review and production telemetry are not bundled in this repository.

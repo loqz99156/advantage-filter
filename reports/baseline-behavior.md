@@ -1,8 +1,7 @@
 # Baseline Behavior Report
 
 Skill: `advantage-filter`  
-Source fixture: `个人优势定位方法论反向抽象.md`  
-Mode: Local baseline before source-method upgrade
+Mode: Local baseline review
 
 ## Baseline finding
 
@@ -104,6 +103,5 @@ Improvement:
 
 ## Evidence status
 
-- Baseline is based on file-backed fixture review and simulated pressure scenarios.
-- No live model eval harness existed before this local skill pass.
-- Reviewer identity, blind review, telemetry, and historical pass rates: `missing evidence`.
+- Baseline is based on static methodology review and simulated pressure scenarios.
+- Automated live-model benchmark and production telemetry are not bundled in this open-source repository.

@@ -22,11 +22,12 @@ Do not route here as the primary skill when the user asks only for platform grow
 
 | Prompt pattern | Preferred route |
 | --- | --- |
-| “帮我做小红书 30 天涨粉计划” | xiaohongshu-account-launch-expert unless positioning is the bottleneck |
-| “帮我排版公众号文章” | gongzhonghao-typeset |
-| “把这个视频转文字” | relevant transcribe skill |
-| “生成小红书封面图” | guizang-social-card-skill |
-| “给我 100 个爆款标题” | content/platform strategy skill, not this skill unless tied to positioning validation |
+| “帮我做小红书 30 天涨粉计划” | 平台起号 / 内容增长类 skill（仅当定位是前置断点时说明需先收敛主标签） |
+| “帮我排版公众号文章” | 公众号排版 / 文档格式化类 skill |
+| “把这个视频转文字” | 音视频转写类 skill |
+| “生成小红书封面图” | 封面 / 社交卡片视觉生成类 skill |
+| “给我 100 个爆款标题” | 内容增长 / 爆款运营类 skill（除非用于验证具体定位假设） |
+| “帮我做 MBTI / 性格测评” | 心理测评 / 性格测试类工具，不属于本 skill 边界 |
 
 ## Confusion risks
 
@@ -36,7 +37,7 @@ Do not route here as the primary skill when the user asks only for platform grow
 
 ## Eval coverage status
 
-- Positive trigger evals: present and expanded in `evals/evals.json`.
-- Negative trigger evals: added as expected-output cases in `evals/evals.json`.
-- Automated semantic route judging: `missing evidence`.
-- Blind holdout: `missing evidence`.
+- Positive trigger evals: covered in `evals/evals.json` (`should_trigger: true`).
+- Negative trigger evals: covered in `evals/evals.json` (`should_trigger: false`).
+- Static metadata and frontmatter boundary checks: verified via `scripts/trigger_eval.py`.
+- Live LLM semantic routing benchmark: run externally against your target client/model.

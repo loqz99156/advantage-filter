@@ -1,0 +1,41 @@
+{
+  "name": "advantage-amplifier",
+  "version": "1.0.0",
+  "mode": "local",
+  "owner": "loqz99156",
+  "license": "MIT",
+  "repository": "https://github.com/loqz99156/advantage-filter",
+  "subskill_path": "skills/advantage-amplifier",
+  "parent_skill": {
+    "name": "advantage-filter",
+    "role": "upstream-positioning",
+    "handoff": "接收定位交接包（主定位 + 目标受众 + 反共识立场 + Proof Bank + 内容支柱 + 边界）"
+  },
+  "output_contract": [
+    "定位前置阻塞卡（未过门禁时拦截并引导 advantage-filter）",
+    "内容延伸与包装卡",
+    "离群复盘与复用卡",
+    "多平台适配与避坑清单"
+  ],
+  "near_neighbor_exclusions": [
+    "从零开始的个人优势定位与定位断点诊断应优先走上游 skill advantage-filter",
+    "纯心理测评、职业性格测试、情绪疗愈不属于本 skill 边界",
+    "纯封面视觉作图、文章排版或音视频转写应转向对应工具类 skill"
+  ],
+  "input_files": [
+    "SKILL.md",
+    "references/idea-branch.md",
+    "references/packaging-audit.md",
+    "references/outlier-and-reuse.md",
+    "references/platform-adapters.md",
+    "references/verification.md",
+    "evals/evals.json",
+    "agents/interface.yaml",
+    "scripts/*.py"
+  ],
+  "gates": [
+    "scripts/validate_skill.py",
+    "scripts/resource_boundary_check.py",
+    "scripts/trigger_eval.py"
+  ]
+}
