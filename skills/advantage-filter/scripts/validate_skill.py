@@ -99,7 +99,6 @@ def main() -> None:
         "references/master-lens.md",
         "references/distillation.md",
         "references/verification.md",
-        "skills/advantage-amplifier/SKILL.md",
     ]
     for relative in required:
         if not (root / relative).is_file():

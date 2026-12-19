@@ -5,12 +5,15 @@
   "owner": "loqz99156",
   "license": "MIT",
   "repository": "https://github.com/loqz99156/advantage-filter",
-  "subskill_path": "skills/advantage-amplifier",
-  "parent_skill": {
-    "name": "advantage-filter",
-    "role": "upstream-positioning",
-    "handoff": "接收定位交接包（主定位 + 目标受众 + 反共识立场 + Proof Bank + 内容支柱 + 边界）"
-  },
+  "skill_path": "skills/advantage-amplifier",
+  "companion_skills": [
+    {
+      "name": "advantage-filter",
+      "path": "skills/advantage-filter",
+      "role": "upstream-positioning",
+      "handoff": "接收定位交接包（主定位 + 目标受众 + 反共识立场 + Proof Bank + 内容支柱 + 边界）"
+    }
+  ],
   "output_contract": [
     "定位前置阻塞卡（未过门禁时拦截并引导 advantage-filter）",
     "内容延伸与包装卡",

@@ -5,7 +5,8 @@
   "owner": "loqz99156",
   "license": "MIT",
   "repository": "https://github.com/loqz99156/advantage-filter",
-  "subskills": [
+  "skill_path": "skills/advantage-filter",
+  "companion_skills": [
     {
       "name": "advantage-amplifier",
       "path": "skills/advantage-amplifier",
@@ -38,7 +39,6 @@
     "references/verification.md",
     "evals/evals.json",
     "agents/interface.yaml",
-    "skills/advantage-amplifier/SKILL.md",
     "scripts/*.py"
   ],
   "gates": [

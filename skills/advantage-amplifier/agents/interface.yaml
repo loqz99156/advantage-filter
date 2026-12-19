@@ -12,11 +12,9 @@ compatibility:
   activation:
     mode: "manual-or-description-route"
     paths:
-      - ".claude/skills/advantage-filter/skills/advantage-amplifier/SKILL.md"
-      - "~/.claude/skills/advantage-filter/skills/advantage-amplifier/SKILL.md"
-      - ".agents/skills/advantage-filter/skills/advantage-amplifier/SKILL.md"
-      - "~/.agents/skills/advantage-filter/skills/advantage-amplifier/SKILL.md"
+      - ".claude/skills/advantage-amplifier/SKILL.md"
       - "~/.claude/skills/advantage-amplifier/SKILL.md"
+      - ".agents/skills/advantage-amplifier/SKILL.md"
       - "~/.agents/skills/advantage-amplifier/SKILL.md"
   execution:
     context: "inline"

@@ -267,8 +267,8 @@
 - 需要持续证明的能力：
 - 不能作为主定位但可作为素材的方向：
 
-## 定位交接包（供下游子 Skill `advantage-amplifier` 使用）
-> 定位验证通过后，可直接把本段交给内置下游子 skill `skills/advantage-amplifier/SKILL.md`（或独立挂载的 `/advantage-amplifier`）执行平台选题延伸、包装诊断、离群复盘与多平台放大；若仅做轻度排错，可先按 `references/method-cards.md` 卡片 9 的示例推进。
+## 定位交接包（供下游 Skill `advantage-amplifier` 使用）
+> 定位验证通过后，可直接把本段交给配套下游 skill `advantage-amplifier` 执行平台选题延伸、包装诊断、离群复盘与多平台放大；若未安装下游 skill，可先按 `references/method-cards.md` 卡片 9 的轻量示例推进。
 
 - 主定位 / 单一标签：
 - 目标受众与核心痛点：

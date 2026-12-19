@@ -11,9 +11,7 @@ description: "Use when 用户已有明确个人品牌主定位、单一标签或
 
 核心公式：**内容放大 = 单一主标签（8/10 聚焦）× 证据门控选题 × 圈外结果包装 × 离群值复利。**
 
-定位与放大的分工：主 skill `advantage-filter` 负责过滤真伪与商业定位，本子 skill（位于 `skills/advantage-amplifier/`）负责把已验证的定位和证据库（Proof Bank）持续放大。
-
-> 路径说明：当从主 skill `advantage-filter` 进入本子 skill 时，下方 `references/*.md` 均指本子 skill 目录（`skills/advantage-amplifier/references/*.md`）内的文件。
+定位与放大的分工：配套上游 skill `advantage-filter` 负责过滤真伪与商业定位，本 skill 负责把已验证的定位和证据库（Proof Bank）持续放大。
 
 ## 前置定位门禁（必须先检）
 

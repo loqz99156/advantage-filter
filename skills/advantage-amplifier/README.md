@@ -2,7 +2,7 @@
 
 把已经验证过的个人品牌主定位与证据库（Proof Bank），放大成可持续产出、可被陌生人看懂、可复利复用的多平台内容增长系统。
 
-它是 [advantage-filter](https://github.com/loqz99156/advantage-filter) 的**配套下游 Skill**：
+它是 [advantage-filter](../advantage-filter/README.md) 的**平级配套下游 Skill**，可单独下载，也可与上游配套安装：
 
 ```text
 advantage-filter（上游：定位过滤 + 证据盘点）
@@ -27,19 +27,23 @@ advantage-amplifier（下游：证据选题 + 破圈包装 + 离群复盘 + 多�
 4. **3 倍离群复盘与 Remix / Rerun**：30 条基线 → 3 倍均值 Outlier 四维打标 → Winning Pattern → 2 周改写 / 3 个月核验复发（0 数据新号可先借 3 个略大同行样本冷启动）。
 5. **多平台规则适配**：区分 X / Twitter、小红书、微信公众号、抖音/视频号的首屏载体、放大信号与判重红线。
 
-## 安装与启用
+## 单独安装本 Skill
 
-本 skill 是 [advantage-filter](https://github.com/loqz99156/advantage-filter) 仓库的内置子 skill（位于 `skills/advantage-amplifier/`）：
-
-1. **随主 skill 自动使用（零额外配置）**：克隆 `advantage-filter` 后，主 skill 在定位确认后会自动读取本目录下的 `SKILL.md`。
-2. **可选：挂载为独立顶层 Skill（支持直接输入 `/advantage-amplifier` 或 `$advantage-amplifier`）**：
+### 方式 1：使用 `npx skills`（推荐，支持单选安装）
 
 ```bash
-# Claude Code（macOS / Linux）
-ln -s ~/.claude/skills/advantage-filter/skills/advantage-amplifier ~/.claude/skills/advantage-amplifier
+npx skills add loqz99156/advantage-filter --skill advantage-amplifier
+```
 
-# Codex / ~/.agents/skills（macOS / Linux）
-ln -s ~/.agents/skills/advantage-filter/skills/advantage-amplifier ~/.agents/skills/advantage-amplifier
+### 方式 2：仅下载本目录（Git Sparse Checkout）
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/loqz99156/advantage-filter.git /tmp/af-repo
+git -C /tmp/af-repo sparse-checkout set skills/advantage-amplifier
+# 安装到 Claude Code 个人 skills（Codex 可改为 ~/.agents/skills/advantage-amplifier）
+mkdir -p ~/.claude/skills
+cp -r /tmp/af-repo/skills/advantage-amplifier ~/.claude/skills/advantage-amplifier
+rm -rf /tmp/af-repo
 ```
 
 ## 使用方法
